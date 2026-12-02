@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { supabase, getStorageUrl } from '@/lib/supabase'
 import SambutanSection from '@/components/SambutanSection'
+import AnimateIn, { StaggerContainer, StaggerItem } from '@/components/AnimateIn'
 
 export const revalidate = 60
 
@@ -39,47 +40,57 @@ export default async function BerandaPage() {
 
   return (
     <>
-      {/* Hero - Full Screen */}
+      {/* Hero */}
       <section className="bg-white min-h-screen flex items-center px-4 -mt-20 pt-20">
         <div className="max-w-4xl mx-auto text-center w-full">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 leading-tight mb-6">
-            Membangun Generasi Pelajar NU yang{' '}
-            <span className="text-green-600">Berilmu</span>, Berakhlak, & Berorganisasi
-          </h1>
-          <p className="text-lg text-gray-600 leading-relaxed mb-8 max-w-2xl mx-auto">
-            Wadah perjuangan pelajar, santri, dan mahasiswa Nahdlatul Ulama untuk mengembangkan potensi diri demi nusa, bangsa, dan agama.
-          </p>
-          <Link href="/kegiatan/program-kerja" className="inline-flex items-center gap-2 bg-green-600 text-white px-8 py-3 rounded-lg hover:bg-green-700 transition font-semibold">
-            Lihat Kegiatan
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </Link>
+          <AnimateIn direction="up" delay={0}>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 leading-tight mb-6">
+              Membangun Generasi Pelajar NU yang{' '}
+              <span className="text-green-600">Berilmu</span>, Berakhlak, & Berorganisasi
+            </h1>
+          </AnimateIn>
+          <AnimateIn direction="up" delay={0.15}>
+            <p className="text-lg text-gray-600 leading-relaxed mb-8 max-w-2xl mx-auto">
+              Wadah perjuangan pelajar, santri, dan mahasiswa Nahdlatul Ulama untuk mengembangkan potensi diri demi nusa, bangsa, dan agama.
+            </p>
+          </AnimateIn>
+          <AnimateIn direction="up" delay={0.25}>
+            <Link href="/kegiatan/program-kerja" className="inline-flex items-center gap-2 bg-green-600 text-white px-8 py-3 rounded-lg hover:bg-green-700 transition font-semibold">
+              Lihat Kegiatan
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </Link>
+          </AnimateIn>
         </div>
       </section>
 
       {/* Sambutan Ketua */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SambutanSection beranda={beranda} />
+          <AnimateIn direction="up">
+            <SambutanSection beranda={beranda} />
+          </AnimateIn>
         </div>
       </section>
 
       {/* Berita Terbaru */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-start mb-8">
-            <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-2">Berita Terbaru</h2>
-              <p className="text-gray-600">Update informasi seputar kegiatan IPNU-IPPNU</p>
+          <AnimateIn direction="up">
+            <div className="flex justify-between items-start mb-8">
+              <div>
+                <h2 className="text-3xl font-bold text-gray-900 mb-2">Berita Terbaru</h2>
+                <p className="text-gray-600">Update informasi seputar kegiatan IPNU-IPPNU</p>
+              </div>
+              <Link href="/berita" className="inline-flex items-center gap-2 text-green-600 font-semibold hover:gap-3 transition-all">
+                Lihat Semua Berita
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
             </div>
-            <Link href="/berita" className="inline-flex items-center gap-2 text-green-600 font-semibold hover:gap-3 transition-all">
-              Lihat Semua Berita
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </Link>
-          </div>
+          </AnimateIn>
 
           {beritas.length === 0 ? (
             <div className="bg-gray-50 rounded-2xl p-12 text-center">
@@ -91,30 +102,32 @@ export default async function BerandaPage() {
               <p className="text-gray-500 font-medium">Belum ada berita terbaru.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {beritas.map((b: any, i: number) => {
                 const fotoUrl = getStorageUrl('berita', b.foto)
                 return (
-                  <Link key={b.id} href={`/berita/${b.slug}`} className="group block">
-                    <div className={`aspect-video rounded-2xl overflow-hidden bg-gradient-to-br ${gradients[i % 3]} mb-4 relative`}>
-                      {fotoUrl && <Image src={fotoUrl} alt={b.judul} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />}
-                    </div>
-                    <div className="flex items-center gap-3 mb-2">
-                      <span className="bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">{b.kategori}</span>
-                      <span className="text-gray-400 text-xs">{new Date(b.tanggal_publish).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
-                    </div>
-                    <h3 className="font-bold text-gray-900 mb-2 group-hover:text-green-600 transition-colors leading-snug">{b.judul}</h3>
-                    <p className="text-sm text-gray-500 mb-3 line-clamp-2">{b.ringkasan?.replace(/<[^>]*>/g, '') || ''}</p>
-                    <span className="text-green-600 text-sm font-semibold inline-flex items-center gap-1">
-                      Baca selengkapnya
-                      <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <StaggerItem key={b.id}>
+                    <Link href={`/berita/${b.slug}`} className="group block">
+                      <div className={`aspect-video rounded-2xl overflow-hidden bg-gradient-to-br ${gradients[i % 3]} mb-4 relative`}>
+                        {fotoUrl && <Image src={fotoUrl} alt={b.judul} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />}
+                      </div>
+                      <div className="flex items-center gap-3 mb-2">
+                        <span className="bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">{b.kategori}</span>
+                        <span className="text-gray-400 text-xs">{new Date(b.tanggal_publish).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                      </div>
+                      <h3 className="font-bold text-gray-900 mb-2 group-hover:text-green-600 transition-colors leading-snug">{b.judul}</h3>
+                      <p className="text-sm text-gray-500 mb-3 line-clamp-2">{b.ringkasan?.replace(/<[^>]*>/g, '') || ''}</p>
+                      <span className="text-green-600 text-sm font-semibold inline-flex items-center gap-1">
+                        Baca selengkapnya
+                        <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                       </svg>
                     </span>
                   </Link>
+                  </StaggerItem>
                 )
               })}
-            </div>
+            </StaggerContainer>
           )}
         </div>
       </section>

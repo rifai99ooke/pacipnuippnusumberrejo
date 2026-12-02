@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { supabase, getStorageUrl } from '@/lib/supabase'
+import AnimateIn, { StaggerContainer, StaggerItem } from '@/components/AnimateIn'
 
 export const metadata = { title: 'Berita' }
 export const revalidate = 60
@@ -51,7 +52,7 @@ export default async function BeritaPage({
             <p className="text-center text-gray-500 py-16">Belum ada berita.</p>
           ) : (
             <>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+              <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
                 {beritas.map((b: any, i: number) => {
                   const fotoUrl = getStorageUrl('berita', b.foto)
                   const gradient = gradients[(from + i) % gradients.length]
@@ -60,7 +61,8 @@ export default async function BeritaPage({
                   })
 
                   return (
-                    <Link key={b.id} href={`/berita/${b.slug}`} className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition group flex flex-col h-full">
+                    <StaggerItem key={b.id}>
+                    <Link href={`/berita/${b.slug}`} className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition group flex flex-col h-full">
                       {/* Foto */}
                       <div className={`relative overflow-hidden bg-gradient-to-br ${gradient}`}>
                         {fotoUrl && (
@@ -108,9 +110,10 @@ export default async function BeritaPage({
                         </span>
                       </div>
                     </Link>
+                    </StaggerItem>
                   )
                 })}
-              </div>
+              </StaggerContainer>
 
               {/* Pagination */}
               {totalPages > 1 && (
