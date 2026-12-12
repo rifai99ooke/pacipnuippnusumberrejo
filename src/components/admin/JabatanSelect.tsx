@@ -6,7 +6,7 @@ import { supabase } from '@/lib/supabase'
 const JABATAN_BY_TIPE: Record<string, string[]> = {
   bph:        ['Ketua', 'Wakil Ketua 1', 'Wakil Ketua 2', 'Wakil Ketua 3', 'Sekretaris', 'Sekretaris 1', 'Sekretaris 2', 'Sekretaris 3', 'Bendahara', 'Bendahara 1', 'Bendahara 2', 'Bendahara 3'],
   departemen: ['Koordinator', 'Anggota'],
-  lembaga:    ['Komandan', 'Wakil Komandan', 'Sekretaris', 'Bendahara', 'Anggota'],
+  lembaga:    ['Komandan', 'Wakil Komandan', 'Direktur', 'Koor', 'Sekretaris', 'Bendahara', 'Anggota'],
 }
 
 interface Props {

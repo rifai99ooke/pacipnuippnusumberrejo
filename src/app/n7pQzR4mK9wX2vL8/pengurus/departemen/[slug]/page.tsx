@@ -196,9 +196,8 @@ export default function DepartemenAnggotaPage() {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={p.foto} alt={p.nama} className="w-9 h-9 rounded-full object-cover border" />
                   ) : (
-                    <div className="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold" style={{ backgroundColor: info.warna }}>
-                      {p.nama?.charAt(0)}
-                    </div>
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src="/images/Logo.png" alt="Logo" className="w-9 h-9 rounded-full object-contain p-1 bg-green-50 border border-green-100" />
                   )}
                 </td>
                 <td className="px-4 py-3 font-medium text-gray-900 truncate max-w-[120px] sm:max-w-none">{p.nama}</td>

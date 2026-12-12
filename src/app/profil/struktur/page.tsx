@@ -7,16 +7,14 @@ export const metadata = { title: 'Struktur Kepengurusan' }
 function Avatar({ foto, nama, size = 'md' }: { foto: string | null; nama: string; size?: 'sm' | 'md' | 'lg' }) {
   const url = foto ? getStorageUrl('pengurus', foto) : null
   const sz  = size === 'lg' ? 'w-20 h-20' : size === 'md' ? 'w-14 h-14' : 'w-10 h-10'
-  const fs  = size === 'lg' ? 24 : size === 'md' ? 18 : 13
   return (
-    <div className={`${sz} rounded-xl overflow-hidden bg-green-100 flex-shrink-0 mx-auto`}>
+    <div className={`${sz} rounded-xl overflow-hidden bg-green-50 flex-shrink-0 mx-auto border border-green-100`}>
       {url ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={url} alt={nama} className="w-full h-full object-cover" />
       ) : (
-        <div className="w-full h-full flex items-center justify-center">
-          <span className="font-bold text-green-600" style={{ fontSize: fs }}>{nama?.charAt(0)}</span>
-        </div>
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src="/images/Logo.png" alt="Logo" className="w-full h-full object-contain p-1" />
       )}
     </div>
   )
@@ -104,6 +102,7 @@ function BphCard({
         {/* Baris Wakil */}
         {hasWaka && wakaIpnu.map((w, i) => {
           const wIppnu = wakaIppnu[i]
+          // Skip baris yang keduanya kosong
           if (!w && !wIppnu) return null
           const wakaLabel = wakaPrefix === 'Wakil Ketua'
             ? `Wakil Ketua ${i + 1}`
@@ -112,19 +111,31 @@ function BphCard({
             <div key={i} className="grid grid-cols-2 gap-4 py-3 border-b border-gray-50 last:border-0">
               {/* IPNU */}
               <div className="flex flex-col items-center gap-1.5">
-                <Avatar foto={w?.foto ?? null} nama={w?.nama ?? '?'} size="sm" />
-                <div className="text-center">
-                  <p className="text-xs font-semibold text-gray-800 leading-tight">{w?.nama ?? '—'}</p>
-                  <p className="text-xs text-gray-400">{wakaLabel}</p>
-                </div>
+                {w ? (
+                  <>
+                    <Avatar foto={w.foto ?? null} nama={w.nama} size="sm" />
+                    <div className="text-center">
+                      <p className="text-xs font-semibold text-gray-800 leading-tight">{w.nama}</p>
+                      <p className="text-xs text-gray-400">{wakaLabel}</p>
+                    </div>
+                  </>
+                ) : (
+                  <p className="text-xs text-gray-300 italic">—</p>
+                )}
               </div>
               {/* IPPNU */}
               <div className="flex flex-col items-center gap-1.5">
-                <Avatar foto={wIppnu?.foto ?? null} nama={wIppnu?.nama ?? '?'} size="sm" />
-                <div className="text-center">
-                  <p className="text-xs font-semibold text-gray-800 leading-tight">{wIppnu?.nama ?? '—'}</p>
-                  <p className="text-xs text-gray-400">{wakaLabel}</p>
-                </div>
+                {wIppnu ? (
+                  <>
+                    <Avatar foto={wIppnu.foto ?? null} nama={wIppnu.nama} size="sm" />
+                    <div className="text-center">
+                      <p className="text-xs font-semibold text-gray-800 leading-tight">{wIppnu.nama}</p>
+                      <p className="text-xs text-gray-400">{wakaLabel}</p>
+                    </div>
+                  </>
+                ) : (
+                  <p className="text-xs text-gray-300 italic">—</p>
+                )}
               </div>
             </div>
           )
@@ -138,14 +149,13 @@ function PengurusCard({ p }: { p: any }) {
   const fotoUrl = getStorageUrl('pengurus', p.foto)
   return (
     <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-center">
-      <div className="w-20 h-20 rounded-full mx-auto mb-3 overflow-hidden bg-gray-200">
+      <div className="w-20 h-20 rounded-full mx-auto mb-3 overflow-hidden bg-green-50 border border-green-100">
         {fotoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={fotoUrl} alt={p.nama} className="w-full h-full object-cover" />
         ) : (
-          <div className="w-full h-full flex items-center justify-center bg-green-100">
-            <span className="text-xl font-bold text-green-600">{p.nama?.charAt(0)}</span>
-          </div>
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src="/images/Logo.png" alt="Logo" className="w-full h-full object-contain p-2" />
         )}
       </div>
       <p className="font-semibold text-gray-900 text-sm">{p.nama}</p>
