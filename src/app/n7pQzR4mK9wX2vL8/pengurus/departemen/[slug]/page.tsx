@@ -196,8 +196,12 @@ export default function DepartemenAnggotaPage() {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={p.foto} alt={p.nama} className="w-9 h-9 rounded-full object-cover border" />
                   ) : (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src="/images/Logo.png" alt="Logo" className="w-9 h-9 rounded-full object-contain p-1 bg-green-50 border border-green-100" />
+                    <div className="w-9 h-9 rounded-full overflow-hidden bg-gray-200 border border-gray-200 flex items-end justify-center">
+                      <svg viewBox="0 0 24 28" fill="none" className="w-4/5 text-gray-400" style={{ marginBottom: '-1px' }}>
+                        <ellipse cx="12" cy="9" rx="5" ry="5.5" fill="currentColor" opacity="0.7"/>
+                        <path d="M2 26c0-5.523 4.477-10 10-10s10 4.477 10 10" fill="currentColor" opacity="0.5"/>
+                      </svg>
+                    </div>
                   )}
                 </td>
                 <td className="px-4 py-3 font-medium text-gray-900 truncate max-w-[120px] sm:max-w-none">{p.nama}</td>

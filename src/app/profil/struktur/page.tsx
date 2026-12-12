@@ -8,13 +8,17 @@ function Avatar({ foto, nama, size = 'md' }: { foto: string | null; nama: string
   const url = foto ? getStorageUrl('pengurus', foto) : null
   const sz  = size === 'lg' ? 'w-20 h-20' : size === 'md' ? 'w-14 h-14' : 'w-10 h-10'
   return (
-    <div className={`${sz} rounded-xl overflow-hidden bg-green-50 flex-shrink-0 mx-auto border border-green-100`}>
+    <div className={`${sz} rounded-xl overflow-hidden bg-gray-100 flex-shrink-0 mx-auto border border-gray-200`}>
       {url ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={url} alt={nama} className="w-full h-full object-cover" />
       ) : (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src="/images/Logo.png" alt="Logo" className="w-full h-full object-contain p-1" />
+        <div className="w-full h-full flex items-end justify-center bg-gray-200 overflow-hidden">
+          <svg viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-4/5 text-gray-400" style={{ marginBottom: '-2px' }}>
+            <ellipse cx="12" cy="9" rx="5" ry="5.5" fill="currentColor" opacity="0.7"/>
+            <path d="M2 26c0-5.523 4.477-10 10-10s10 4.477 10 10" fill="currentColor" opacity="0.5"/>
+          </svg>
+        </div>
       )}
     </div>
   )
@@ -149,13 +153,17 @@ function PengurusCard({ p }: { p: any }) {
   const fotoUrl = getStorageUrl('pengurus', p.foto)
   return (
     <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-center">
-      <div className="w-20 h-20 rounded-full mx-auto mb-3 overflow-hidden bg-green-50 border border-green-100">
+      <div className="w-20 h-20 rounded-full mx-auto mb-3 overflow-hidden bg-gray-200 border border-gray-200">
         {fotoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={fotoUrl} alt={p.nama} className="w-full h-full object-cover" />
         ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src="/images/Logo.png" alt="Logo" className="w-full h-full object-contain p-2" />
+          <div className="w-full h-full flex items-end justify-center bg-gray-200 overflow-hidden">
+            <svg viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-4/5 text-gray-400" style={{ marginBottom: '-2px' }}>
+              <ellipse cx="12" cy="9" rx="5" ry="5.5" fill="currentColor" opacity="0.7"/>
+              <path d="M2 26c0-5.523 4.477-10 10-10s10 4.477 10 10" fill="currentColor" opacity="0.5"/>
+            </svg>
+          </div>
         )}
       </div>
       <p className="font-semibold text-gray-900 text-sm">{p.nama}</p>
