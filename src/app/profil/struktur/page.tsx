@@ -24,6 +24,8 @@ function Avatar({ foto, nama, size = 'md' }: { foto: string | null; nama: string
   )
 }
 
+const toRoman = (n: number) => ['I','II','III','IV','V'][n - 1] || String(n)
+
 // Satu baris: IPNU kiri, IPPNU kanan
 function BphRow({
   ipnu, ippnu, label,
@@ -68,13 +70,19 @@ function BphCard({
   const findMain = (list: any[]) =>
     list.find(p => p.jabatan === mainJabatan) ??
     list.find(p => p.jabatan === wakaPrefix) ??
+    list.find(p => p.jabatan === `${wakaPrefix} I`) ??
     list.find(p => p.jabatan === `${wakaPrefix} 1`) ??
     null
 
   const findWakas = (list: any[], count: number) => {
+    const romans = ['I', 'II', 'III', 'IV', 'V']
     const result: (any | null)[] = []
-    for (let i = 1; i <= count; i++) {
-      result.push(list.find(p => p.jabatan === `${wakaPrefix} ${i}`) ?? null)
+    for (let i = 0; i < count; i++) {
+      result.push(
+        list.find(p => p.jabatan === `${wakaPrefix} ${romans[i]}`) ??
+        list.find(p => p.jabatan === `${wakaPrefix} ${i + 1}`) ??
+        null
+      )
     }
     return result
   }
@@ -109,8 +117,8 @@ function BphCard({
           // Skip baris yang keduanya kosong
           if (!w && !wIppnu) return null
           const wakaLabel = wakaPrefix === 'Wakil Ketua'
-            ? `Wakil Ketua ${i + 1}`
-            : `Waka. ${wakaPrefix} ${i + 1}`
+            ? `Wakil Ketua ${toRoman(i + 1)}`
+            : `Waka. ${wakaPrefix} ${toRoman(i + 1)}`
           return (
             <div key={i} className="grid grid-cols-2 gap-4 py-3 border-b border-gray-50 last:border-0">
               {/* IPNU */}
