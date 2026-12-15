@@ -74,24 +74,34 @@ function BphCard({
     list.find(p => p.jabatan === `${wakaPrefix} 1`) ??
     null
 
+  const romans = ['I', 'II', 'III', 'IV', 'V']
+
   const findWakas = (list: any[], count: number) => {
-    const romans = ['I', 'II', 'III', 'IV', 'V']
     const result: (any | null)[] = []
     for (let i = 0; i < count; i++) {
       result.push(
         list.find(p => p.jabatan === `${wakaPrefix} ${romans[i]}`) ??
+        list.find(p => p.jabatan === `Wakil ${wakaPrefix} ${romans[i]}`) ??
         list.find(p => p.jabatan === `${wakaPrefix} ${i + 1}`) ??
         null
       )
     }
     return result
   }
+
   const mainIpnu  = findMain(ipnu)
   const mainIppnu = findMain(ippnu)
 
-  // Hitung max waka yang ada
-  const wakaIpnu  = findWakas(ipnu,  3)
-  const wakaIppnu = findWakas(ippnu, 3)
+  // Deteksi otomatis jumlah waka dari data (tidak hardcode)
+  const countWaka = romans.reduce((max, r, i) => {
+    const hasAny =
+      ipnu.some(p  => p.jabatan === `${wakaPrefix} ${r}` || p.jabatan === `Wakil ${wakaPrefix} ${r}` || p.jabatan === `${wakaPrefix} ${i + 1}`) ||
+      ippnu.some(p => p.jabatan === `${wakaPrefix} ${r}` || p.jabatan === `Wakil ${wakaPrefix} ${r}` || p.jabatan === `${wakaPrefix} ${i + 1}`)
+    return hasAny ? i + 1 : max
+  }, 0)
+
+  const wakaIpnu  = findWakas(ipnu,  countWaka)
+  const wakaIppnu = findWakas(ippnu, countWaka)
   const hasWaka   = wakaIpnu.some(Boolean) || wakaIppnu.some(Boolean)
 
   return (
@@ -118,8 +128,7 @@ function BphCard({
           if (!w && !wIppnu) return null
           const wakaLabel = wakaPrefix === 'Wakil Ketua'
             ? `Wakil Ketua ${toRoman(i + 1)}`
-            : `Waka. ${wakaPrefix} ${toRoman(i + 1)}`
-          return (
+            : `${wakaPrefix} ${toRoman(i + 1)}`          return (
             <div key={i} className="grid grid-cols-2 gap-4 py-3 border-b border-gray-50 last:border-0">
               {/* IPNU */}
               <div className="flex flex-col items-center gap-1.5">
@@ -232,7 +241,7 @@ export default async function StrukturPage() {
                 ipnu={ipnu}
                 ippnu={ippnu}
                 mainJabatan="Sekretaris"
-                wakaPrefix="Sekretaris"
+                wakaPrefix="Wakil Sekretaris"
               />
 
               {/* Card Bendahara */}
@@ -241,7 +250,7 @@ export default async function StrukturPage() {
                 ipnu={ipnu}
                 ippnu={ippnu}
                 mainJabatan="Bendahara"
-                wakaPrefix="Bendahara"
+                wakaPrefix="Wakil Bendahara"
               />
             </div>
           </div>

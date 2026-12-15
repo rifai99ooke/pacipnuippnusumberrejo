@@ -4,7 +4,14 @@ import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 
 const JABATAN_BY_TIPE: Record<string, string[]> = {
-  bph:        ['Ketua', 'Wakil Ketua I', 'Wakil Ketua II', 'Wakil Ketua III', 'Sekretaris', 'Sekretaris I', 'Sekretaris II', 'Sekretaris III', 'Bendahara', 'Bendahara I', 'Bendahara II', 'Bendahara III'],
+  bph:        [
+    'Ketua',
+    'Wakil Ketua I', 'Wakil Ketua II', 'Wakil Ketua III', 'Wakil Ketua IV', 'Wakil Ketua V',
+    'Sekretaris',
+    'Wakil Sekretaris I', 'Wakil Sekretaris II', 'Wakil Sekretaris III',
+    'Bendahara',
+    'Wakil Bendahara I', 'Wakil Bendahara II', 'Wakil Bendahara III',
+  ],
   departemen: ['Koordinator', 'Anggota'],
   lembaga:    ['Komandan', 'Wakil Komandan', 'Direktur', 'Koor', 'Sekretaris', 'Bendahara', 'Anggota'],
 }
