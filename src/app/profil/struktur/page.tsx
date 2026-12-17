@@ -128,7 +128,8 @@ function BphCard({
           if (!w && !wIppnu) return null
           const wakaLabel = wakaPrefix === 'Wakil Ketua'
             ? `Wakil Ketua ${toRoman(i + 1)}`
-            : `${wakaPrefix} ${toRoman(i + 1)}`          return (
+            : `${wakaPrefix} ${toRoman(i + 1)}`
+          return (
             <div key={i} className="grid grid-cols-2 gap-4 py-3 border-b border-gray-50 last:border-0">
               {/* IPNU */}
               <div className="flex flex-col items-center gap-1.5">
