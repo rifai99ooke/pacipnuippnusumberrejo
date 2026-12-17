@@ -81,7 +81,6 @@ function BphCard({
     for (let i = 0; i < count; i++) {
       result.push(
         list.find(p => p.jabatan === `${wakaPrefix} ${romans[i]}`) ??
-        list.find(p => p.jabatan === `Wakil ${wakaPrefix} ${romans[i]}`) ??
         list.find(p => p.jabatan === `${wakaPrefix} ${i + 1}`) ??
         null
       )
@@ -92,12 +91,11 @@ function BphCard({
   const mainIpnu  = findMain(ipnu)
   const mainIppnu = findMain(ippnu)
 
-  // Deteksi otomatis jumlah waka dari data (tidak hardcode)
+  // Deteksi jumlah waka — ambil index tertinggi yang ada di salah satu sisi
   const countWaka = romans.reduce((max, r, i) => {
-    const hasAny =
-      ipnu.some(p  => p.jabatan === `${wakaPrefix} ${r}` || p.jabatan === `Wakil ${wakaPrefix} ${r}` || p.jabatan === `${wakaPrefix} ${i + 1}`) ||
-      ippnu.some(p => p.jabatan === `${wakaPrefix} ${r}` || p.jabatan === `Wakil ${wakaPrefix} ${r}` || p.jabatan === `${wakaPrefix} ${i + 1}`)
-    return hasAny ? i + 1 : max
+    const hasIpnu  = ipnu.some(p  => p.jabatan === `${wakaPrefix} ${r}` || p.jabatan === `${wakaPrefix} ${i + 1}`)
+    const hasIppnu = ippnu.some(p => p.jabatan === `${wakaPrefix} ${r}` || p.jabatan === `${wakaPrefix} ${i + 1}`)
+    return (hasIpnu || hasIppnu) ? i + 1 : max
   }, 0)
 
   const wakaIpnu  = findWakas(ipnu,  countWaka)
